@@ -13,6 +13,8 @@ export interface TranslationSchema {
     aboutUs: string;
     facilities: string;
     brands: string;
+    careers: string;
+    offerVerification: string;
   };
   hero: {
     label: string;
@@ -189,7 +191,9 @@ export const translations: Record<Language, TranslationSchema> = {
       getInTouch: 'Contattaci',
       aboutUs: 'Chi Siamo',
       facilities: 'Stabilimenti',
-      brands: 'Marchi'
+      brands: 'Marchi',
+      careers: 'Lavora Con Noi',
+      offerVerification: 'Verifica Offerta'
     },
     hero: {
       label: 'Produttore Alimentare Italiano',
@@ -436,7 +440,9 @@ export const translations: Record<Language, TranslationSchema> = {
       getInTouch: 'Get in Touch',
       aboutUs: 'About Us',
       facilities: 'Facilities',
-      brands: 'Brands'
+      brands: 'Brands',
+      careers: 'Careers',
+      offerVerification: 'Offer Verification'
     },
     hero: {
       label: 'Italian Food Manufacturer',
@@ -683,7 +689,9 @@ export const translations: Record<Language, TranslationSchema> = {
       getInTouch: 'Kontaktieren',
       aboutUs: 'Über Uns',
       facilities: 'Standorte',
-      brands: 'Marken'
+      brands: 'Marken',
+      careers: 'Karriere',
+      offerVerification: 'Angebotsüberprüfung'
     },
     hero: {
       label: 'Italienischer Lebensmittelhersteller',
@@ -930,7 +938,9 @@ export const translations: Record<Language, TranslationSchema> = {
       getInTouch: 'Contactez-nous',
       aboutUs: 'À Propos',
       facilities: 'Établissements',
-      brands: 'Marques'
+      brands: 'Marques',
+      careers: 'Carrières',
+      offerVerification: 'Vérification Offre'
     },
     hero: {
       label: 'Fabricant de Charcuterie Italienne',

@@ -24,6 +24,8 @@ import { QualityPage } from './pages/QualityPage';
 import { StructurePage } from './pages/StructurePage';
 import { RecipesPage } from './pages/RecipesPage';
 import { ContactsPage } from './pages/ContactsPage';
+import { CareersPage } from './pages/CareersPage';
+import { OfferVerification } from './components/OfferVerification';
 
 // Modals
 import { SearchModal } from './components/SearchModal';
@@ -61,7 +63,7 @@ function MainApp() {
       const hash = window.location.hash.replace('#', '') as PageId;
       const validPages: PageId[] = [
         'home', 'company', 'products', 'brands', 'solutions', 'quality',
-        'structure', 'recipes', 'contacts'
+        'structure', 'recipes', 'contacts', 'careers', 'verify'
       ];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
@@ -155,7 +157,7 @@ function MainApp() {
             {/* 8. Final CTA */}
             <FinalCta
               onContact={() => handleNavigate('contacts')}
-              onWorkWithUs={() => handleNavigate('contacts')}
+              onWorkWithUs={() => handleNavigate('careers')}
             />
           </>
         )}
@@ -210,6 +212,38 @@ function MainApp() {
 
         {currentPage === 'contacts' && (
           <ContactsPage currentLanguage={language} />
+        )}
+
+        {currentPage === 'careers' && (
+          <CareersPage
+            currentLanguage={language}
+            onOpenContact={(tab) => handleOpenContact(tab || 'careers')}
+          />
+        )}
+
+        {currentPage === 'verify' && (
+          <div className="pt-28 pb-24 bg-[#FFFDF8] min-h-[85vh] text-left">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-5 h-[1.5px] bg-[#FFC900]" />
+                  <span className="text-xs uppercase tracking-[0.25em] font-sans font-bold text-[#68645B]">
+                    Document Security Portal
+                  </span>
+                </div>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#151515] leading-[1.1] mb-4">
+                  Official Offer Letter{' '}
+                  <span className="italic font-serif text-[#EAB600]">
+                    Verification.
+                  </span>
+                </h1>
+                <p className="text-base text-[#68645B] font-sans leading-relaxed">
+                  Verify the authenticity of job offers, employment appointments, and official agreements issued by Italia Alimentari S.p.A. and authorized recruitment partners.
+                </p>
+              </div>
+              <OfferVerification />
+            </div>
+          </div>
         )}
       </main>
 

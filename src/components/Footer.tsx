@@ -43,6 +43,8 @@ export const Footer: React.FC<FooterProps> = ({
     { id: 'home', label: t.nav.home },
     { id: 'quality', label: t.nav.quality },
     { id: 'recipes', label: t.nav.recipes },
+    { id: 'careers', label: t.nav.careers },
+    { id: 'verify', label: t.nav.offerVerification },
     { id: 'contacts', label: t.nav.contacts }
   ];
 

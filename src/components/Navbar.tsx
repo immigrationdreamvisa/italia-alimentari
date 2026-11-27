@@ -13,7 +13,9 @@ export type PageId =
   | 'brands'
   | 'recipes'
   | 'news'
-  | 'contacts';
+  | 'contacts'
+  | 'careers'
+  | 'verify';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -44,10 +46,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const { t, language, setLanguage } = useLanguage();
 
-  // Navigation items matching reference: Quality, Recipes, Contacts
+  // Navigation items: Quality, Recipes, Careers, Contacts
   const navItems: Array<{ id: PageId; label: string }> = [
     { id: 'quality', label: t.nav.quality },
     { id: 'recipes', label: t.nav.recipes },
+    { id: 'careers', label: t.nav.careers },
     { id: 'contacts', label: t.nav.contacts }
   ];
 
