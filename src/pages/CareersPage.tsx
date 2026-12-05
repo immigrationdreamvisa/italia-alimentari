@@ -267,28 +267,31 @@ export const CareersPage: React.FC<CareersPageProps> = ({
       {/* ========================================================================= */}
       {/* 2. SPOTLIGHT: OFFER LETTER VERIFICATION & DOCUMENT LOOKUP PORTAL           */}
       {/* ========================================================================= */}
-      <section id="offer-verification" className="py-20 bg-slate-900 text-white relative overflow-hidden scroll-mt-20">
+      <section id="offer-verification" className="py-20 bg-[#FAF4E7] border-b border-[#151515]/10 relative overflow-hidden scroll-mt-20">
         
-        {/* Background Gradients */}
-        <div className="absolute inset-0 bg-radial-at-t from-indigo-950/40 via-slate-900 to-slate-950 pointer-events-none" />
-        <div className="absolute top-10 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Background Accents matching site palette */}
+        <div className="absolute top-10 right-10 w-96 h-96 bg-[#FFC900]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#777D45]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           
           {/* Section Header */}
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Anti-Fraud & Authenticity Portal</span>
+            <div className="inline-flex items-center gap-2">
+              <span className="w-5 h-[1.5px] bg-[#FFC900]" />
+              <span className="text-xs uppercase tracking-[0.25em] font-sans font-bold text-[#68645B]">
+                Anti-Fraud &amp; Authenticity Portal
+              </span>
+              <span className="w-5 h-[1.5px] bg-[#FFC900]" />
             </div>
             
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight">
-              Official Offer Letter Verification
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#151515] tracking-tight">
+              Official Offer Letter{' '}
+              <span className="italic font-serif text-[#EAB600]">Verification</span>
             </h2>
             
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans max-w-2xl mx-auto">
-              Have you received an employment offer, contract credential, or official communication from Italia Alimentari or authorized recruiters? Validate your reference number below to stream certified documentation directly.
+            <p className="text-sm sm:text-base text-[#68645B] leading-relaxed font-sans max-w-2xl mx-auto">
+              Have you received an employment offer, contract credential, or official communication from Italia Alimentari or authorized recruiters? Validate your reference number below to inspect certified documentation directly.
             </p>
           </div>
 
@@ -438,7 +441,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                         {job.department}
                       </span>
                       {job.featured && (
-                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#151515] text-[#FFC900]">
                           Priority Role
                         </span>
                       )}
@@ -534,62 +537,62 @@ export const CareersPage: React.FC<CareersPageProps> = ({
             ) : (
               <form onSubmit={handleApplicationSubmit} className="space-y-4">
                 
-                <div className="border-b border-slate-100 pb-4">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded">
+                <div className="border-b border-[#151515]/10 pb-4">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#151515] bg-[#FFC900]/25 px-2.5 py-0.5 rounded">
                     Job Application
                   </span>
-                  <h3 className="text-xl font-serif font-bold text-slate-900 mt-2">
+                  <h3 className="text-xl font-serif font-bold text-[#151515] mt-2">
                     {selectedJob.title}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-[#68645B] mt-0.5">
                     {selectedJob.location} · {selectedJob.type}
                   </p>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                    <label className="block font-semibold text-[#151515] mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       value={applicantData.name}
                       onChange={(e) => setApplicantData({ ...applicantData, name: e.target.value })}
                       placeholder="e.g. Marco Rossi"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3.5 py-2.5 bg-[#FAF4E7]/60 border border-[#151515]/15 rounded-xl text-[#151515] focus:outline-none focus:border-[#FFC900]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-slate-700 mb-1">Email Address *</label>
+                      <label className="block font-semibold text-[#151515] mb-1">Email Address *</label>
                       <input
                         type="email"
                         required
                         value={applicantData.email}
                         onChange={(e) => setApplicantData({ ...applicantData, email: e.target.value })}
                         placeholder="marco@example.com"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 bg-[#FAF4E7]/60 border border-[#151515]/15 rounded-xl text-[#151515] focus:outline-none focus:border-[#FFC900]"
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-slate-700 mb-1">Phone Number *</label>
+                      <label className="block font-semibold text-[#151515] mb-1">Phone Number *</label>
                       <input
                         type="tel"
                         required
                         value={applicantData.phone}
                         onChange={(e) => setApplicantData({ ...applicantData, phone: e.target.value })}
                         placeholder="+39 333 1234567"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-600"
+                        className="w-full px-3.5 py-2.5 bg-[#FAF4E7]/60 border border-[#151515]/15 rounded-xl text-[#151515] focus:outline-none focus:border-[#FFC900]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Years of Relevant Experience</label>
+                    <label className="block font-semibold text-[#151515] mb-1">Years of Relevant Experience</label>
                     <select
                       value={applicantData.experience}
                       onChange={(e) => setApplicantData({ ...applicantData, experience: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3.5 py-2.5 bg-[#FAF4E7]/60 border border-[#151515]/15 rounded-xl text-[#151515] focus:outline-none focus:border-[#FFC900]"
                     >
                       <option value="Entry / Graduate">Entry Level / Graduate</option>
                       <option value="1-3 years">1 - 3 years</option>
@@ -600,18 +603,18 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Candidate Statement / Cover Note</label>
+                    <label className="block font-semibold text-[#151515] mb-1">Candidate Statement / Cover Note</label>
                     <textarea
                       rows={3}
                       value={applicantData.message}
                       onChange={(e) => setApplicantData({ ...applicantData, message: e.target.value })}
                       placeholder="Briefly introduce your background and motivations..."
-                      className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-600"
+                      className="w-full px-3.5 py-2 bg-[#FAF4E7]/60 border border-[#151515]/15 rounded-xl text-[#151515] focus:outline-none focus:border-[#FFC900]"
                     />
                   </div>
 
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-500">
-                    <span className="font-semibold block text-slate-700 mb-0.5">Resume / CV Attachment</span>
+                  <div className="p-3 bg-[#FAF4E7]/70 border border-[#151515]/10 rounded-xl text-[11px] text-[#68645B]">
+                    <span className="font-semibold block text-[#151515] mb-0.5">Resume / CV Attachment</span>
                     Our HR system will automatically request your digital CV and portfolio via your verified confirmation email.
                   </div>
                 </div>
@@ -620,13 +623,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setApplicationModalOpen(false)}
-                    className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-5 py-2.5 rounded-xl border border-[#151515]/15 text-xs font-semibold text-[#68645B] hover:bg-[#FAF4E7] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold uppercase tracking-wider rounded-xl shadow-sm transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#FFC900] hover:bg-[#EAB600] text-[#151515] text-xs font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Submit Candidacy</span>
